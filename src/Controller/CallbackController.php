@@ -95,7 +95,7 @@ class CallbackController extends ControllerBase
         $integrityParameters['secureHashValueOld'] = $secureHashValueOld;
 
         // Validate the secure hash.
-        if ($responseCode === "00" || $secureHashValue == $secureHashValueOld) {
+        if ($responseCode === "00" && hash_equals((string) $secureHashValueOld, (string) $secureHashValue)) {
             $isPaymentApproved = true;
         }
 
